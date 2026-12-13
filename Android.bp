@@ -3983,22 +3983,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libwifi-hal_mtk_factory",
-    owner: "lokmat",
-    device_specific: true,
-    strip: { none: true },
-    check_elf_files: true,
-    stem: "libwifi-hal",
-    target: {
-        android_arm64: {
-            srcs: ["proprietary/lib64/libwifi-hal.so"],
-            shared_libs: ["libbase", "libc++", "libcutils", "liblog", "libnl", "libutils"],
-        },
-    },
-    compile_multilib: "64",
-}
-
-cc_prebuilt_library_shared {
     name: "libwpfa",
     owner: "lokmat",
     vendor: true,
@@ -4914,18 +4898,6 @@ cc_prebuilt_binary {
     srcs: ["proprietary/bin/hw/android.hardware.gnss@2.0-service-mediatek"],
     relative_install_path: "hw",
     shared_libs: ["android.hardware.gnss@2.0", "libbase", "libbinder", "libc++", "libcutils", "libhardware", "libhidlbase", "libhidltransport", "liblog", "libutils"],
-    compile_multilib: "64",
-}
-
-cc_prebuilt_binary {
-    name: "android.hardware.wifi@1.0-service-lazy-mediatek",
-    owner: "lokmat",
-    vendor: true,
-    strip: { none: true },
-    check_elf_files: true,
-    srcs: ["proprietary/bin/hw/android.hardware.wifi@1.0-service-lazy-mediatek"],
-    relative_install_path: "hw",
-    shared_libs: ["android.hardware.wifi@1.0", "android.hardware.wifi@1.1", "android.hardware.wifi@1.2", "android.hardware.wifi@1.3", "libbase", "libc++", "libcutils", "libhidlbase", "libhidltransport", "liblog", "libnl", "libutils", "libwifi-hal_mtk_factory", "libwifi-system-iface"],
     compile_multilib: "64",
 }
 

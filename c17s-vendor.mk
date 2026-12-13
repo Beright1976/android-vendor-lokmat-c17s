@@ -246,7 +246,6 @@ PRODUCT_PACKAGES += \
     libvolte_core_shr \
     libvolte_xdmc_shr \
     libwapi \
-    libwifi-hal_mtk_factory \
     libwpfa \
     vendor.mediatek.hardware.audio@5.1 \
     vendor.mediatek.hardware.camera.atms@1.0 \
@@ -297,7 +296,6 @@ PRODUCT_PACKAGES += \
     android.hardware.audio@5.0-service-mediatek \
     android.hardware.bluetooth@1.0-service-mediatek \
     android.hardware.gnss@2.0-service-mediatek \
-    android.hardware.wifi@1.0-service-lazy-mediatek \
     camerahalserver \
     ccci_fsd \
     ccci_mdinit \

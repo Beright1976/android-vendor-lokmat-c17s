@@ -368,16 +368,11 @@ def main():
 
 # Retained binaries and libraries whose file name equals an AOSP module name. They get a
 # distinct module name and keep their installed file name through "stem".
-MODULE_RENAMES = {"wpa_supplicant": "wpa_supplicant_mtk_factory",
-                  "libwifi-hal": "libwifi-hal_mtk_factory"}
+MODULE_RENAMES = {"wpa_supplicant": "wpa_supplicant_mtk_factory"}
 
-# Retained libraries installed on the ODM image (/vendor/odm on this device,
-# reached as /odm). AOSP 10 always defines the Make module libwifi-hal
-# (frameworks/opt/net/wifi/libwifi_hal/Android.mk) with the install path
-# vendor/lib64/libwifi-hal.so, so a second module on that path stops kati.
-# The vendor linker namespace searches /odm/${LIB} before /vendor/${LIB}
-# (system/core/rootdir/etc/ld.config.txt, section [vendor]).
-DEVICE_SPECIFIC = {"libwifi-hal_mtk_factory"}
+# Retained libraries installed on the ODM image instead of vendor. None: /odm
+# carries no factory file.
+DEVICE_SPECIFIC = set()
 
 
 def write_build_files(rows, elf, names):
