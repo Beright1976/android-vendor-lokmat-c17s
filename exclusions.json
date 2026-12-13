@@ -1,6 +1,9 @@
 {
   "description": "Factory components that were present or running on the factory build and are deliberately not retained. extract_blobs.py fails if any path or name pattern listed here appears in the derived retained set.",
   "excluded": [
+    {"match": "/vendor/bin/hw/wpa_supplicant", "reason": "Replaced by AOSP external/wpa_supplicant_8 built from source with the device's gen4m driver-command library (wifi/supplicant), written against the driver's private-command and nl80211 test mode interfaces the factory supplicant used."},
+    {"match": "/vendor/lib*/libwapi.so", "reason": "WAPI support of the factory supplicant. The AOSP 10 framework has no WAPI network type."},
+    {"match": "/vendor/lib*/vendor.mediatek.hardware.wifi.supplicant@2.*.so", "reason": "MediaTek extension interface of the factory supplicant, served only by that supplicant and used only by the MediaTek framework."},
     {"match": "/vendor/bin/hw/android.hardware.wifi@1.0-service-lazy-mediatek", "reason": "Replaced by the AOSP hardware/interfaces/wifi/1.3/default lazy service built from source in the device tree (wifi/service). The factory file is that service with one change, allocateApIfaceName() returning ap0, which the device copy carries."},
     {"match": "/vendor/lib64/libwifi-hal.so", "reason": "Replaced by AOSP libwifi-hal built from source with the device's vendor part libwifi-hal-mt66xx (wifi/hal), written against the gen4m driver's vendor command interface and reproducing the factory library's function table."},
     {"match": "/vendor/bin/hw/android.hardware.sensors@2.0-service-mediatek", "reason": "Factory sensor data came through the Wiite wiite_corp kernel stack, which is not in the clean kernel. The PixArt companion is integrated later from userspace (plan, Stage 5)."},

@@ -39,8 +39,7 @@ Non-ELF factory data (including `firmware/rgx.fw`) is installed with `PRODUCT_CO
 
 - `extracted_super/vendor.img` (sha256 `6a932507…`) differs from the vendor bytes carved from `super.bin` (sha256 `e7072364…`) in three 1 MiB blocks at offsets 0x0, 0x8000000 and 0x10000000: the ext4 superblock and backup superblock areas. The file data is the same. `super.bin` is used as the authority; its vendor superblock has `s_mnt_count = 0`.
 - `super.bin` LP metadata: version 10.0, `metadata_slot_count = 2`, groups `default` and `main` (`main` maximum 4,292,870,144 B). Partitions: `product` 1,176,743,936 B, `system` 1,288,351,744 B, `vendor` 291,250,176 B.
-- The retained module `wpa_supplicant` has the same name as an AOSP module. It is declared as `wpa_supplicant_mtk_factory` with `stem: "wpa_supplicant"`.
-- The Wi-Fi HAL is not retained. `/vendor/lib64/libwifi-hal.so` and `/vendor/bin/hw/android.hardware.wifi@1.0-service-lazy-mediatek` are listed in `exclusions.json`; the device tree builds AOSP `libwifi-hal` with its own vendor part `libwifi-hal-mt66xx` (`wifi/hal`) and the AOSP 1.3 lazy service (`wifi/service`). No factory file is installed on the ODM image.
+- The Wi-Fi HAL and supplicant are not retained. `/vendor/lib64/libwifi-hal.so` and `/vendor/bin/hw/android.hardware.wifi@1.0-service-lazy-mediatek` are listed in `exclusions.json`; the device tree builds AOSP `libwifi-hal` with its own vendor part `libwifi-hal-mt66xx` (`wifi/hal`) and the AOSP 1.3 lazy service (`wifi/service`). `/vendor/bin/hw/wpa_supplicant`, `libwapi.so` and `vendor.mediatek.hardware.wifi.supplicant@2.0/2.1` are listed in `exclusions.json`; the device tree builds AOSP `wpa_supplicant` with its gen4m driver-command library `lib_driver_cmd_mt66xx` (`wifi/supplicant`) and AOSP `hostapd`. The factory supplicant configuration files in `/vendor/etc/wifi` are carried as data. No factory file is installed on the ODM image.
 
 ## Completeness boundary
 

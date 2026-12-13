@@ -367,8 +367,8 @@ def main():
 
 
 # Retained binaries and libraries whose file name equals an AOSP module name. They get a
-# distinct module name and keep their installed file name through "stem".
-MODULE_RENAMES = {"wpa_supplicant": "wpa_supplicant_mtk_factory"}
+# distinct module name and keep their installed file name through "stem". None at present.
+MODULE_RENAMES = {}
 
 # Retained libraries installed on the ODM image instead of vendor. None: /odm
 # carries no factory file.

@@ -247,18 +247,17 @@ firmware/soc1_0_ram_bt_1_1_hdr.bin|36fcbd3e272fbd496c330f31f90ba31c07ee5a9d48888
 lib/hw/android.hardware.bluetooth@1.0-impl-mediatek.so|156495376fbb0b26edb922a712fcda742d979ede0d106bddf4ae966b2f7b3b9a  # root
 lib64/hw/android.hardware.bluetooth@1.0-impl-mediatek.so|1bbebcdae592d758c0b2b6649ea4f653142cf032e821a85929a9bcd6d736ab6e  # root
 
-# ---- wifi: MediaTek Connsys supplicant and WMT launcher/loader over the source-built wmt_drv.ko, wmt_chrdev_wifi.ko and wlan_drv_gen4m.ko. The Wi-Fi HAL is built from source in the device tree (wifi/).
-bin/hw/wpa_supplicant|8193f9efb926f05a42e74480947bb886cfc352b4f4ee76a2829215a42bc0d576  # root
+# ---- wifi: WMT launcher/loader over the source-built wmt_drv.ko, wmt_chrdev_wifi.ko and wlan_drv_gen4m.ko, Wi-Fi firmware, and the factory supplicant configuration read by AOSP wpa_supplicant. The Wi-Fi HAL, wpa_supplicant (with the gen4m driver-command library) and hostapd are built from source in the device tree (wifi/).
 bin/wmt_launcher|70b5224af4276eef4a27a405919e5a147b24739569b3a24f5ee1cb8d3cd9a2a7  # root
 bin/wmt_loader|e44a0e1c5e4b8b1ad204318f2f19b92c9a1bf97704b12f04722c26eb1ef94a9f  # root
+etc/wifi/p2p_supplicant_overlay.conf|b053c6ad5f23feec0b657aab58712f5375b803b9a93f489feede5931007c161e  # factory data
+etc/wifi/wpa_supplicant.conf|20795c73c5f4b0a6a1ed33ea7bcd39ed7df21c255d5d7cd145922de29914a7cc  # factory data
+etc/wifi/wpa_supplicant_overlay.conf|d5cc6c93e3c268d4ea58dc2f841e2bb63b4cdf47786379fcc828b71811706b77  # factory data
 firmware/WIFI_RAM_CODE_soc1_0_1_1.bin|bffe8f712bf16666b5ccec1d7eb1149334e6b8f66652a68e4ebfb63347634566  # factory data
 firmware/WMT_SOC.cfg|6845e0f30219d5aedaf3791b8318eaaf7ae22d0087702268a815c8724243e2e8  # factory data
 firmware/soc1_0_patch_mcu_1_1_hdr.bin|f90816944375a023801af68bb5cf1cb163c76d0cb3a52b79b34084cc8aaee91e  # factory data
 firmware/soc1_0_ram_mcu_1_1_hdr.bin|47a349e4ddae156404fa4f65c824ad3da91d1027c9cbdfe0bb3ef16d47ca1600  # factory data
 firmware/soc1_0_ram_wifi_1_1_hdr.bin|f99d7a212e4c4d00bf33f8241ff5bd4b8b93315558646e448c25a05762cc9191  # factory data
-lib64/libwapi.so|697678d7b553c8866399fe616796fff9f3c1f10f0b03b007f07e47d233c19805  # so-reference of wpa_supplicant
-lib64/vendor.mediatek.hardware.wifi.supplicant@2.0.so|7d9688e5e6e51dd66134a78735db8f4d4b446e14742a37a31e6f9e087925d7c5  # DT_NEEDED of wpa_supplicant
-lib64/vendor.mediatek.hardware.wifi.supplicant@2.1.so|b92af170640e68cd930f44857c5cf4052e0a91a8e37058fe2609214d7ff1e73e  # DT_NEEDED of wpa_supplicant
 
 # ---- gnss: MediaTek GNSS HAL, MNL location engine and AGPS daemons over the source-built gps_drv.ko.
 bin/hw/android.hardware.gnss@2.0-service-mediatek|63a251a035a9544e71b87f9bb0b1ec3bec571bcfb4f5d426d0005286282efccc  # root

@@ -3968,21 +3968,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libwapi",
-    owner: "lokmat",
-    vendor: true,
-    strip: { none: true },
-    check_elf_files: true,
-    target: {
-        android_arm64: {
-            srcs: ["proprietary/lib64/libwapi.so"],
-            shared_libs: ["libc++", "libcrypto", "libkeystore-wifi-hidl", "liblog"],
-        },
-    },
-    compile_multilib: "64",
-}
-
-cc_prebuilt_library_shared {
     name: "libwpfa",
     owner: "lokmat",
     vendor: true,
@@ -4750,36 +4735,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.wifi.supplicant@2.0",
-    owner: "lokmat",
-    vendor: true,
-    strip: { none: true },
-    check_elf_files: true,
-    target: {
-        android_arm64: {
-            srcs: ["proprietary/lib64/vendor.mediatek.hardware.wifi.supplicant@2.0.so"],
-            shared_libs: ["android.hardware.wifi.supplicant@1.0", "libc++", "libcutils", "libhidlbase", "libhidltransport", "libhwbinder", "liblog", "libutils"],
-        },
-    },
-    compile_multilib: "64",
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.wifi.supplicant@2.1",
-    owner: "lokmat",
-    vendor: true,
-    strip: { none: true },
-    check_elf_files: true,
-    target: {
-        android_arm64: {
-            srcs: ["proprietary/lib64/vendor.mediatek.hardware.wifi.supplicant@2.1.so"],
-            shared_libs: ["android.hardware.wifi.supplicant@1.0", "libc++", "libcutils", "libhidlbase", "libhidltransport", "libhwbinder", "liblog", "libutils", "vendor.mediatek.hardware.wifi.supplicant@2.0"],
-        },
-    },
-    compile_multilib: "64",
-}
-
-cc_prebuilt_library_shared {
     name: "vulkan.mt6765",
     owner: "lokmat",
     vendor: true,
@@ -4995,19 +4950,6 @@ cc_prebuilt_binary {
     relative_install_path: "hw",
     shared_libs: ["libbase", "libc++", "libcutils", "libfmq", "libhardware", "libhidlbase", "libhidltransport", "libhwbinder", "liblog", "libutils", "vendor.mediatek.hardware.videotelephony@1.0"],
     compile_multilib: "32",
-}
-
-cc_prebuilt_binary {
-    name: "wpa_supplicant_mtk_factory",
-    owner: "lokmat",
-    vendor: true,
-    strip: { none: true },
-    check_elf_files: true,
-    srcs: ["proprietary/bin/hw/wpa_supplicant"],
-    stem: "wpa_supplicant",
-    relative_install_path: "hw",
-    shared_libs: ["android.hardware.wifi.supplicant@1.0", "android.hardware.wifi.supplicant@1.1", "android.hardware.wifi.supplicant@1.2", "libbase", "libc++", "libcrypto", "libcutils", "libhidlbase", "libhidltransport", "libhwbinder", "libkeystore-engine-wifi-hidl", "libkeystore-wifi-hidl", "liblog", "libnl", "libssl", "libutils", "vendor.mediatek.hardware.wifi.supplicant@2.0", "vendor.mediatek.hardware.wifi.supplicant@2.1"],
-    compile_multilib: "64",
 }
 
 cc_prebuilt_binary {

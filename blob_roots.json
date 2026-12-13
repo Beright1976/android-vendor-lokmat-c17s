@@ -55,18 +55,19 @@
     },
     {
       "id": "wifi",
-      "purpose": "MediaTek Connsys supplicant and WMT launcher/loader over the source-built wmt_drv.ko, wmt_chrdev_wifi.ko and wlan_drv_gen4m.ko. The Wi-Fi HAL is built from source in the device tree (wifi/).",
+      "purpose": "WMT launcher/loader over the source-built wmt_drv.ko, wmt_chrdev_wifi.ko and wlan_drv_gen4m.ko, Wi-Fi firmware, and the factory supplicant configuration read by AOSP wpa_supplicant. The Wi-Fi HAL, wpa_supplicant (with the gen4m driver-command library) and hostapd are built from source in the device tree (wifi/).",
       "factory_live": ["android.hardware.wifi@1.0-service-lazy-mediatek", "wpa_supplicant", "wmt_launcher"],
       "roots": [
-        "/vendor/bin/hw/wpa_supplicant",
         "/vendor/bin/wmt_launcher", "/vendor/bin/wmt_loader"
       ],
       "data": [
         "/vendor/firmware/WMT_SOC.cfg", "/vendor/firmware/WIFI_RAM_CODE_soc1_0_1_1.bin",
         "/vendor/firmware/soc1_0_patch_mcu_1_1_hdr.bin", "/vendor/firmware/soc1_0_ram_mcu_1_1_hdr.bin",
-        "/vendor/firmware/soc1_0_ram_wifi_1_1_hdr.bin"
+        "/vendor/firmware/soc1_0_ram_wifi_1_1_hdr.bin",
+        "/vendor/etc/wifi/wpa_supplicant.conf", "/vendor/etc/wifi/wpa_supplicant_overlay.conf",
+        "/vendor/etc/wifi/p2p_supplicant_overlay.conf"
       ],
-      "open": ["wpa_supplicant is not AOSP-generated in the contract (is_platform_generated=false). Replacing it with AOSP external/wpa_supplicant_8 needs the MTK driver-command library; source availability is not yet established."]
+      "open": []
     },
     {
       "id": "gnss",

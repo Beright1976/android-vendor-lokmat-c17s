@@ -245,7 +245,6 @@ PRODUCT_PACKAGES += \
     libverno \
     libvolte_core_shr \
     libvolte_xdmc_shr \
-    libwapi \
     libwpfa \
     vendor.mediatek.hardware.audio@5.1 \
     vendor.mediatek.hardware.camera.atms@1.0 \
@@ -290,8 +289,6 @@ PRODUCT_PACKAGES += \
     vendor.mediatek.hardware.radio_op@2.0 \
     vendor.mediatek.hardware.videotelephony@1.0 \
     vendor.mediatek.hardware.videotelephony@1.0-impl \
-    vendor.mediatek.hardware.wifi.supplicant@2.0 \
-    vendor.mediatek.hardware.wifi.supplicant@2.1 \
     vulkan.mt6765 \
     android.hardware.audio@5.0-service-mediatek \
     android.hardware.bluetooth@1.0-service-mediatek \
@@ -327,7 +324,6 @@ PRODUCT_PACKAGES += \
     wfca \
     wmt_launcher \
     wmt_loader \
-    wpa_supplicant_mtk_factory \
 
 PRODUCT_COPY_FILES += \
     vendor/lokmat/c17s/proprietary/bin/lib3a.ccu.dm:$(TARGET_COPY_OUT_VENDOR)/bin/lib3a.ccu.dm \
@@ -506,6 +502,9 @@ PRODUCT_COPY_FILES += \
     vendor/lokmat/c17s/proprietary/etc/virtual-spn-conf-by-efpnn.xml:$(TARGET_COPY_OUT_VENDOR)/etc/virtual-spn-conf-by-efpnn.xml \
     vendor/lokmat/c17s/proprietary/etc/virtual-spn-conf-by-efspn.xml:$(TARGET_COPY_OUT_VENDOR)/etc/virtual-spn-conf-by-efspn.xml \
     vendor/lokmat/c17s/proprietary/etc/virtual-spn-conf-by-imsi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/virtual-spn-conf-by-imsi.xml \
+    vendor/lokmat/c17s/proprietary/etc/wifi/p2p_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant_overlay.conf \
+    vendor/lokmat/c17s/proprietary/etc/wifi/wpa_supplicant.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant.conf \
+    vendor/lokmat/c17s/proprietary/etc/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf \
     vendor/lokmat/c17s/proprietary/firmware/BT_FW.cfg:$(TARGET_COPY_OUT_VENDOR)/firmware/BT_FW.cfg \
     vendor/lokmat/c17s/proprietary/firmware/MNL.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/MNL.bin \
     vendor/lokmat/c17s/proprietary/firmware/WIFI_RAM_CODE_soc1_0_1_1.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/WIFI_RAM_CODE_soc1_0_1_1.bin \
