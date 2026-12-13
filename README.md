@@ -30,7 +30,10 @@ Requirements: Python 3 (stdlib only) and `debugfs` (e2fsprogs). The script stops
 1. The logical `vendor` partition is carved from `super.bin` with its LP metadata.
 2. The retained set is the closure of the roots over `DT_NEEDED` and `.so` name references in the binaries, stopping at libraries that clean AOSP 10 provides (VNDK 29 / LL-NDK, or vendor modules the contract marks as AOSP-generated).
 3. Each file is dumped with `debugfs` and hash-checked. `DT_NEEDED` is then parsed again from the extracted bytes.
-4. `Android.bp` declares every ELF as a prebuilt with `check_elf_files: true`, so the build itself re-checks each library's dependencies.
+4. `Android.bp` declares every ELF as a prebuilt with `check_elf_files: true`, with `srcs` and `shared_libs` per architecture from that architecture's own `DT_NEEDED`, so the build itself re-checks each library's dependencies.
+5. The closure walk is breadth-first over sorted references, so repeated runs produce byte-identical outputs.
+
+Non-ELF factory data (including `firmware/rgx.fw`) is installed with `PRODUCT_COPY_FILES`. AOSP 10 has no ELF guard on `PRODUCT_COPY_FILES` (`build/make/core` contains no such check at android-security-10.0.0_r75) and no `prebuilt_firmware` module type.
 
 ## Recorded discrepancies (as found)
 

@@ -193,6 +193,7 @@ def main():
             shutil.rmtree(d)
         os.makedirs(d)
 
+    os.chmod(a.out, 0o755)
     vendor_img = os.path.join(work, "vendor.img")
     carve_rec = carve(a.super, "vendor", vendor_img)
     if carve_rec["s_mnt_count"] != 0:
@@ -238,9 +239,10 @@ def main():
     retained = {}   # path -> list of (group, reason)
     so_re = re.compile(rb"([A-Za-z0-9_.@+\-]+\.so)(?![A-Za-z0-9_.])")
     for g in roots_cfg["groups"]:
+        # Breadth-first with sorted references so the output is deterministic.
         stack = [(p, "root") for p in g["roots"]]
         while stack:
-            p, why = stack.pop()
+            p, why = stack.pop(0)
             p = resolve(p)
             if p is None or any(x[0] == g["id"] for x in retained.get(p, [])):
                 continue
@@ -249,8 +251,8 @@ def main():
             if not info:
                 continue
             refs = [(n, "DT_NEEDED") for n in info["needed"]]
-            refs += [(n.decode(), "so-reference") for n in set(so_re.findall(info["bytes"]))
-                     if n.decode() not in info["needed"]]
+            refs += [(n, "so-reference") for n in sorted({m.decode() for m in so_re.findall(info["bytes"])})
+                     if n not in info["needed"]]
             for n, kind in refs:
                 q = find_lib(n, info["is64"])
                 if q and not idx[q]["gen"]:
@@ -350,10 +352,14 @@ def main():
         for p, sha, size, mode, ctx, why in rows:
             f.write("%s\t%s\t%d\t%s\t%s\t%s\n" % (p, sha, size, mode, ctx, "; ".join("%s: %s" % w for w in why)))
     os.remove(vendor_img)
+    os.chmod(bundle, 0o755)
+    for n in os.listdir(bundle):
+        os.chmod(os.path.join(bundle, n), 0o644)
     sums = []
     for n in sorted(os.listdir(bundle)):
         sums.append("%s  %s\n" % (sha256_file(os.path.join(bundle, n)), n))
     open(os.path.join(bundle, "SHA256SUMS"), "w").writelines(sums)
+    os.chmod(os.path.join(bundle, "SHA256SUMS"), 0o644)
     print(json.dumps({k: (v if not isinstance(v, list) else len(v)) for k, v in report.items() if k != "carve"}, indent=1))
     print("vendor carve sha256", carve_rec["sha256"], "s_mnt_count", carve_rec["s_mnt_count"])
     if unresolved:
@@ -375,11 +381,12 @@ def write_build_files(rows, elf, names):
             parts = rel.split("/")
             sub = "/".join(parts[1:-1])
             mod = os.path.basename(p)[:-3]
-            e = libs.setdefault(mod, {"rel": sub, "needed": set()})
+            e = libs.setdefault(mod, {"rel": sub})
             if e["rel"] != sub:
                 sys.exit("library %s installed in two different subdirectories" % mod)
-            e["64" if parts[0] == "lib64" else "32"] = rel
-            e["needed"].update(elf[p]["needed"])
+            arch = "64" if parts[0] == "lib64" else "32"
+            e[arch] = rel
+            e["needed" + arch] = elf[p]["needed"]
         elif p in elf and rel.startswith("bin/"):
             bins.append((rel, elf[p]))
         else:
@@ -393,14 +400,16 @@ def write_build_files(rows, elf, names):
         out.append("\ncc_prebuilt_library_shared {\n    name: \"%s\",\n    owner: \"lokmat\",\n    vendor: true,\n    strip: { none: true },\n    check_elf_files: true,\n" % mod)
         if e["rel"]:
             out.append("    relative_install_path: \"%s\",\n" % e["rel"])
-        sl = shared(e["needed"])
-        if sl:
-            out.append("    shared_libs: [%s],\n" % ", ".join('"%s"' % s for s in sl))
+        # srcs and shared_libs are declared per architecture: each comes from
+        # the DT_NEEDED of that architecture's own file.
         out.append("    target: {\n")
-        if "64" in e:
-            out.append("        android_arm64: { srcs: [\"proprietary/%s\"] },\n" % e["64"])
-        if "32" in e:
-            out.append("        android_arm: { srcs: [\"proprietary/%s\"] },\n" % e["32"])
+        for arch, tgt in (("64", "android_arm64"), ("32", "android_arm")):
+            if arch in e:
+                sl = shared(e["needed" + arch])
+                out.append("        %s: {\n            srcs: [\"proprietary/%s\"],\n" % (tgt, e[arch]))
+                if sl:
+                    out.append("            shared_libs: [%s],\n" % ", ".join('"%s"' % x for x in sl))
+                out.append("        },\n")
         out.append("    },\n    compile_multilib: \"%s\",\n}\n" % ("both" if "64" in e and "32" in e else ("64" if "64" in e else "32")))
     for rel, info in sorted(bins):
         stem = os.path.basename(rel)
