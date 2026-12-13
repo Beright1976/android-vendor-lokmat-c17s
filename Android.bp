@@ -3985,7 +3985,7 @@ cc_prebuilt_library_shared {
 cc_prebuilt_library_shared {
     name: "libwifi-hal_mtk_factory",
     owner: "lokmat",
-    vendor: true,
+    device_specific: true,
     strip: { none: true },
     check_elf_files: true,
     stem: "libwifi-hal",

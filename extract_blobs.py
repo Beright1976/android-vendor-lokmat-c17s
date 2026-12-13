@@ -371,6 +371,14 @@ def main():
 MODULE_RENAMES = {"wpa_supplicant": "wpa_supplicant_mtk_factory",
                   "libwifi-hal": "libwifi-hal_mtk_factory"}
 
+# Retained libraries installed on the ODM image (/vendor/odm on this device,
+# reached as /odm). AOSP 10 always defines the Make module libwifi-hal
+# (frameworks/opt/net/wifi/libwifi_hal/Android.mk) with the install path
+# vendor/lib64/libwifi-hal.so, so a second module on that path stops kati.
+# The vendor linker namespace searches /odm/${LIB} before /vendor/${LIB}
+# (system/core/rootdir/etc/ld.config.txt, section [vendor]).
+DEVICE_SPECIFIC = {"libwifi-hal_mtk_factory"}
+
 
 def write_build_files(rows, elf, names):
     libs = {}      # module name -> {"32": path, "64": path, "rel": relpath}
@@ -400,7 +408,8 @@ def write_build_files(rows, elf, names):
                       if n.endswith(".so") and n not in ("libc.so", "libm.so", "libdl.so"))
     for mod in sorted(libs):
         e = libs[mod]
-        out.append("\ncc_prebuilt_library_shared {\n    name: \"%s\",\n    owner: \"lokmat\",\n    vendor: true,\n    strip: { none: true },\n    check_elf_files: true,\n" % mod)
+        out.append("\ncc_prebuilt_library_shared {\n    name: \"%s\",\n    owner: \"lokmat\",\n    %s: true,\n    strip: { none: true },\n    check_elf_files: true,\n"
+                   % (mod, "device_specific" if mod in DEVICE_SPECIFIC else "vendor"))
         if mod != e["stem"]:
             out.append("    stem: \"%s\",\n" % e["stem"])
         if e["rel"]:
