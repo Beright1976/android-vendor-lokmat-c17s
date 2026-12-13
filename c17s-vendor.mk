@@ -246,6 +246,7 @@ PRODUCT_PACKAGES += \
     libvolte_core_shr \
     libvolte_xdmc_shr \
     libwapi \
+    libwifi-hal_mtk_factory \
     libwpfa \
     vendor.mediatek.hardware.audio@5.1 \
     vendor.mediatek.hardware.camera.atms@1.0 \

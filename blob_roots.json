@@ -60,14 +60,16 @@
       "roots": [
         "/vendor/bin/hw/android.hardware.wifi@1.0-service-lazy-mediatek",
         "/vendor/bin/hw/wpa_supplicant",
-        "/vendor/bin/wmt_launcher", "/vendor/bin/wmt_loader"
+        "/vendor/bin/wmt_launcher", "/vendor/bin/wmt_loader",
+        "/vendor/lib64/libwifi-hal.so"
       ],
       "data": [
         "/vendor/firmware/WMT_SOC.cfg", "/vendor/firmware/WIFI_RAM_CODE_soc1_0_1_1.bin",
         "/vendor/firmware/soc1_0_patch_mcu_1_1_hdr.bin", "/vendor/firmware/soc1_0_ram_mcu_1_1_hdr.bin",
         "/vendor/firmware/soc1_0_ram_wifi_1_1_hdr.bin"
       ],
-      "open": ["wpa_supplicant is not AOSP-generated in the contract (is_platform_generated=false). Replacing it with AOSP external/wpa_supplicant_8 needs the MTK driver-command library; source availability is not yet established."]
+      "open": ["wpa_supplicant is not AOSP-generated in the contract (is_platform_generated=false). Replacing it with AOSP external/wpa_supplicant_8 needs the MTK driver-command library; source availability is not yet established."],
+      "notes": ["libwifi-hal.so is marked AOSP-generated in the contract, but AOSP 10 assembles that module in frameworks/opt/net/wifi/libwifi_hal/Android.mk from the AOSP driver_tool and hal_tool sources plus the whole static vendor library chosen by BOARD_WLAN_DEVICE. For MediaTek that library is libwifi-hal-mt66xx, which has no source in AOSP 10. The factory file exports the MediaTek implementation (wifi_initialize, init_wifi_vendor_hal_func_table, wifi_select_tx_power_scenario and others), so it is retained as a factory file and is a root of this group. It was the only dependency of the retained set that clean AOSP 10 does not define as a Soong module (soong_build: undefined module libwifi-hal)."]
     },
     {
       "id": "gnss",
