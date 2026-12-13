@@ -1,0 +1,41 @@
+{
+  "description": "Factory components that were present or running on the factory build and are deliberately not retained. extract_blobs.py fails if any path or name pattern listed here appears in the derived retained set.",
+  "excluded": [
+    {"match": "/vendor/bin/hw/android.hardware.sensors@2.0-service-mediatek", "reason": "Factory sensor data came through the Wiite wiite_corp kernel stack, which is not in the clean kernel. The PixArt companion is integrated later from userspace (plan, Stage 5)."},
+    {"match": "/vendor/lib*/hw/sensors.mt6765.so", "reason": "Same as the sensors HAL."},
+    {"match": "/vendor/bin/hw/android.hardware.light@2.0-service-mediatek", "reason": "Replaced by a clean light HAL in the device tree. Backlight is driven through the kernel MT6370 LED class device."},
+    {"match": "/vendor/lib*/hw/lights.mt6765.so", "reason": "Same as the light HAL."},
+    {"match": "/vendor/bin/hw/android.hardware.usb@1.1-service-mediatek", "reason": "Replaced by a clean USB HAL in the device tree."},
+    {"match": "/vendor/lib*/hw/memtrack.mt6765.so", "reason": "Replaced by a clean implementation or omitted; decided in the device tree."},
+    {"match": "/vendor/lib*/hw/thermal.mt6765.so", "reason": "Thermal HAL reporting is replaced by a clean implementation. The factory thermal policy itself is retained through thermal_manager and the .tp files."},
+    {"match": "/vendor/bin/hw/android.hardware.secure_element@1.0-service-mediatek", "reason": "No embedded secure element is recorded in the hardware Twin."},
+    {"match": "/vendor/bin/wlan_assistant", "reason": "Not required for Wi-Fi association by any recorded dependency. Purpose not established; left out."},
+    {"match": "/vendor/etc/security/cacerts/*", "reason": "Vendor-added CA trust store (155 certificates). The trust store comes only from clean AOSP."},
+    {"match": "/vendor/firmware/gt1151_default_firmware2.img", "reason": "Goodix GT1151 touch firmware. The C17S touch controller is Hynitron CST66xx; GT1151 is a negative check in the kernel audit."},
+    {"match": "/vendor/bin/hw/android.hardware.drm@1.2-service.widevine", "reason": "Proprietary DRM with no hardware dependency. ClearKey DRM builds from AOSP."},
+    {"match": "/vendor/lib*/libwvhidl.so", "reason": "Widevine."},
+    {"match": "/vendor/bin/hw/vendor.mediatek.hardware.mtkcodecservice@1.1-service", "reason": "MTK hardware video codecs are not in the plan's retained list. AOSP software codecs are used until a decision is made."},
+    {"match": "/vendor/lib*/libMtkOmx*", "reason": "Same as the MTK codec service."},
+    {"match": "/vendor/etc/apdb/*", "reason": "Modem log decoding database (debug)."},
+    {"match": "/vendor/etc/DSM*.xml", "reason": "Purpose not established in the records; no retained component references it."},
+    {"match": "/vendor/etc/factory.ini", "reason": "Factory test mode."},
+    {"match": "/vendor/etc/init/hw/factory_init*.rc", "reason": "Factory test mode."},
+    {"match": "/vendor/etc/init/hw/meta_init*.rc", "reason": "MTK META mode."},
+    {"match": "/vendor/data/misc/ProjectConfig.mk", "reason": "ODM build configuration record. It is evidence, not a runtime component."},
+    {"match": "*wiite*", "reason": "Wiite ODM stack."},
+    {"match": "*Wiite*", "reason": "Wiite ODM stack."},
+    {"match": "*nrf*", "reason": "nRF hypothesis is closed; nothing nRF is carried."},
+    {"match": "*aee*", "reason": "MTK AEE crash collector."},
+    {"match": "*atci*", "reason": "MTK AT command interface (factory/debug)."},
+    {"match": "*mobile_log*", "reason": "MTK logging."},
+    {"match": "*.apk", "reason": "No factory application is carried."}
+  ],
+  "system_side_factory_binaries_not_carried": [
+    {"path": "/system/bin/thermald", "reason": "MTK system binary. It listens to the kernel cooler pid files (clsd, clwmtx, clmutt_tmd) for graceful thermal shutdown and Wi-Fi tx throttling, and sends MTK broadcasts. Its cooler functions must be provided by a clean daemon in the device tree to keep the factory thermal behaviour."},
+    {"path": "/system/bin/batterywarning", "reason": "MTK system UI warning daemon."},
+    {"path": "/system/bin/vtservice", "reason": "MTK system ViLTE service. Required only if ViLTE is kept; decided with the telephony framework."},
+    {"path": "/system/bin/mobile_log_d", "reason": "MTK logging."},
+    {"path": "/system/bin/lbs_dbg", "reason": "MTK location debug."},
+    {"path": "/system/bin/netdiag", "reason": "MTK network diagnostics."}
+  ]
+}

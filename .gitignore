@@ -1,0 +1,4 @@
+# Factory binaries are extracted locally from the owner's own pristine super.bin by extract_blobs.py.
+# They are proprietary and are not redistributed in this repository.
+/proprietary/
+__pycache__/

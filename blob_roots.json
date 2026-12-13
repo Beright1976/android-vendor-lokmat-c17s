@@ -1,0 +1,143 @@
+{
+  "description": "Retained hardware-dependent factory components for the C17S. Each group lists its root executables/modules and its factory data files. The full retained set is derived from these roots by tools/blob_closure.py (DT_NEEDED edges plus .so name references found in the binaries), stopping at libraries the clean AOSP 10 build provides (VNDK 29 / LL-NDK or AOSP-generated vendor modules).",
+  "evidence_sources": {
+    "contract": "LOKMAT5MAX_Digital_Twin_cisa_upload/LOKMAT5MAX_software_digital_twin/output/c17s_extraction_contract.json",
+    "factory_ps": "LOKMAT5MAX_Digital_Twin_cisa_upload/LOKMAT5MAX_software_live_capture_digital_twin/live_capture_C17S/processes/ps.txt",
+    "plan": "PROJECT_BLACK_BOXX.md, sections: Retained hardware-specific proprietary implementations; Remaining hardware-dependent binary exceptions"
+  },
+  "groups": [
+    {
+      "id": "gpu",
+      "purpose": "PowerVR Rogue GE8320 userspace (EGL/GLES/Vulkan), MT6765 gralloc and hardware composer, GPU firmware. Paired with the source-built pvrsrvkm DDK 1.11@5425693.",
+      "factory_live": ["vendor.mediatek.hardware.gpu@1.0-service", "android.hardware.graphics.allocator@2.0-service", "android.hardware.graphics.composer@2.1-service"],
+      "roots": [
+        "/vendor/bin/hw/vendor.mediatek.hardware.gpu@1.0-service",
+        "/vendor/lib64/hw/gralloc.mt6765.so", "/vendor/lib/hw/gralloc.mt6765.so",
+        "/vendor/lib64/hw/hwcomposer.mt6765.so",
+        "/vendor/lib64/hw/vulkan.mt6765.so", "/vendor/lib/hw/vulkan.mt6765.so",
+        "/vendor/lib64/egl/libEGL_mtk.so", "/vendor/lib/egl/libEGL_mtk.so",
+        "/vendor/lib64/egl/libGLESv1_CM_mtk.so", "/vendor/lib/egl/libGLESv1_CM_mtk.so",
+        "/vendor/lib64/egl/libGLESv2_mtk.so", "/vendor/lib/egl/libGLESv2_mtk.so",
+        "/vendor/lib64/egl/libGLES_meow.so", "/vendor/lib/egl/libGLES_meow.so",
+        "/vendor/lib64/egl/libMEOW_trace.so", "/vendor/lib/egl/libMEOW_trace.so"
+      ],
+      "data": ["/vendor/firmware/rgx.fw", "/vendor/lib/egl/egl.cfg"],
+      "open": ["libGLES_meow.so / libMEOW_trace.so are an MTK GLES wrapper layer. Whether the GPU stack works without them is not established; they stay listed until a runtime test shows otherwise."]
+    },
+    {
+      "id": "audio",
+      "purpose": "MT6357 codec audio HAL (single loudspeaker, single microphone) and the factory acoustic, speech and VoLTE tuning.",
+      "factory_live": ["android.hardware.audio@5.0-service-mediatek"],
+      "roots": [
+        "/vendor/bin/hw/android.hardware.audio@5.0-service-mediatek",
+        "/vendor/lib64/hw/audio.primary.mt6765.so", "/vendor/lib/hw/audio.primary.mt6765.so",
+        "/vendor/lib64/hw/android.hardware.audio@5.0-impl-mediatek.so", "/vendor/lib/hw/android.hardware.audio@5.0-impl-mediatek.so",
+        "/vendor/lib64/hw/android.hardware.bluetooth.audio@2.0-impl-mediatek.so", "/vendor/lib/hw/android.hardware.bluetooth.audio@2.0-impl-mediatek.so"
+      ],
+      "data_globs": ["/vendor/etc/audio_param/*", "/vendor/etc/aurisys_param/*"],
+      "data": [
+        "/vendor/etc/aurisys_config.xml", "/vendor/etc/audio_device.xml", "/vendor/etc/audio_em.xml",
+        "/vendor/etc/audio_effects.xml", "/vendor/etc/audio_policy_configuration.xml", "/vendor/etc/audio_policy_volumes.xml",
+        "/vendor/etc/default_volume_tables.xml", "/vendor/etc/a2dp_audio_policy_configuration.xml",
+        "/vendor/etc/a2dp_in_audio_policy_configuration.xml", "/vendor/etc/r_submix_audio_policy_configuration.xml",
+        "/vendor/etc/usb_audio_policy_configuration.xml", "/vendor/etc/bluetooth_audio_policy_configuration.xml"
+      ]
+    },
+    {
+      "id": "bluetooth",
+      "purpose": "MediaTek Connsys Bluetooth HAL over the source-built bt_drv.ko.",
+      "factory_live": ["android.hardware.bluetooth@1.0-service-mediatek"],
+      "roots": [
+        "/vendor/bin/hw/android.hardware.bluetooth@1.0-service-mediatek",
+        "/vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-mediatek.so", "/vendor/lib/hw/android.hardware.bluetooth@1.0-impl-mediatek.so"
+      ],
+      "data": ["/vendor/firmware/BT_FW.cfg", "/vendor/firmware/soc1_0_ram_bt_1_1_hdr.bin"]
+    },
+    {
+      "id": "wifi",
+      "purpose": "MediaTek Connsys Wi-Fi HAL, supplicant and WMT launcher/loader over the source-built wmt_drv.ko, wmt_chrdev_wifi.ko and wlan_drv_gen4m.ko.",
+      "factory_live": ["android.hardware.wifi@1.0-service-lazy-mediatek", "wpa_supplicant", "wmt_launcher"],
+      "roots": [
+        "/vendor/bin/hw/android.hardware.wifi@1.0-service-lazy-mediatek",
+        "/vendor/bin/hw/wpa_supplicant",
+        "/vendor/bin/wmt_launcher", "/vendor/bin/wmt_loader"
+      ],
+      "data": [
+        "/vendor/firmware/WMT_SOC.cfg", "/vendor/firmware/WIFI_RAM_CODE_soc1_0_1_1.bin",
+        "/vendor/firmware/soc1_0_patch_mcu_1_1_hdr.bin", "/vendor/firmware/soc1_0_ram_mcu_1_1_hdr.bin",
+        "/vendor/firmware/soc1_0_ram_wifi_1_1_hdr.bin"
+      ],
+      "open": ["wpa_supplicant is not AOSP-generated in the contract (is_platform_generated=false). Replacing it with AOSP external/wpa_supplicant_8 needs the MTK driver-command library; source availability is not yet established."]
+    },
+    {
+      "id": "gnss",
+      "purpose": "MediaTek GNSS HAL, MNL location engine and AGPS daemons over the source-built gps_drv.ko.",
+      "factory_live": ["android.hardware.gnss@2.0-service-mediatek", "mnld", "mtk_agpsd", "lbs_hidl_service"],
+      "roots": [
+        "/vendor/bin/hw/android.hardware.gnss@2.0-service-mediatek",
+        "/vendor/lib64/hw/android.hardware.gnss@2.0-impl-mediatek.so",
+        "/vendor/bin/mnld", "/vendor/bin/mtk_agpsd", "/vendor/bin/lbs_hidl_service"
+      ],
+      "data": ["/vendor/firmware/MNL.bin", "/vendor/etc/agps_profiles_conf2.xml", "/vendor/etc/slp_conf"],
+      "data_globs": ["/vendor/etc/security/cacerts_supl/*", "/vendor/etc/security/cacerts_supl/lab/*"],
+      "open": ["AGPS/SUPL contacts network servers. It is retained to keep factory GNSS behaviour; disabling it is a later policy decision."]
+    },
+    {
+      "id": "modem",
+      "purpose": "CCCI transport, modem init, NVRAM, RIL, IMS/VoLTE, ViLTE and VoWiFi userspace for the preserved md1img baseband.",
+      "factory_live": ["ccci_fsd", "ccci_mdinit", "ccci_rpcd", "gsm0710muxd", "mtkfusionrild", "vendor.mediatek.hardware.nvram@1.1-service", "volte_md_status", "vtservice_hidl", "wfca", "ipsec_mon", "netdagent"],
+      "roots": [
+        "/vendor/bin/ccci_fsd", "/vendor/bin/ccci_mdinit", "/vendor/bin/ccci_rpcd", "/vendor/bin/gsm0710muxd",
+        "/vendor/bin/hw/mtkfusionrild", "/vendor/bin/hw/vendor.mediatek.hardware.nvram@1.1-service", "/vendor/bin/nvram_daemon",
+        "/vendor/bin/volte_md_status", "/vendor/bin/volte_imcb", "/vendor/bin/volte_stack", "/vendor/bin/volte_ua", "/vendor/bin/volte_imsm_93",
+        "/vendor/bin/hw/vtservice_hidl", "/vendor/bin/wfca", "/vendor/bin/ipsec_mon", "/vendor/bin/netdagent",
+        "/vendor/lib64/hw/vendor.mediatek.hardware.nvram@1.1-impl.so", "/vendor/lib/hw/vendor.mediatek.hardware.nvram@1.1-impl.so",
+        "/vendor/lib64/hw/vendor.mediatek.hardware.videotelephony@1.0-impl.so", "/vendor/lib/hw/vendor.mediatek.hardware.videotelephony@1.0-impl.so"
+      ],
+      "data_globs": ["/vendor/etc/ecc_list*.xml", "/vendor/etc/virtual-spn-conf-*.xml", "/vendor/etc/ipsec/*", "/vendor/etc/ipsec/ipsec.d/cacerts/*"],
+      "data": ["/vendor/etc/spn-conf-op09.xml"],
+      "open": ["volte_imcb, volte_stack, volte_ua and volte_imsm_93 were not running in the factory capture (ps.txt). Whether a SIM with IMS was present during capture is not recorded."]
+    },
+    {
+      "id": "camera",
+      "purpose": "MediaTek camera HAL3, ISP/3A, CCU firmware and the per-sensor tuning for GC2385, GC030A and BF2553L with DW9714AF autofocus.",
+      "factory_live": ["camerahalserver"],
+      "roots": [
+        "/vendor/bin/hw/camerahalserver",
+        "/vendor/lib64/hw/android.hardware.camera.provider@2.4-impl-mediatek.so",
+        "/vendor/lib64/hw/vendor.mediatek.hardware.camera.bgservice@1.1-impl.so", "/vendor/lib/hw/vendor.mediatek.hardware.camera.bgservice@1.1-impl.so",
+        "/vendor/lib64/gc2385_mipi_raw_tuning.so", "/vendor/lib/gc2385_mipi_raw_tuning.so",
+        "/vendor/lib64/gc030a_mipi_raw_tuning.so", "/vendor/lib/gc030a_mipi_raw_tuning.so",
+        "/vendor/lib64/bf2553L_mipi_raw_tuning.so", "/vendor/lib/bf2553L_mipi_raw_tuning.so"
+      ],
+      "data": ["/vendor/bin/lib3a.ccu.dm", "/vendor/bin/lib3a.ccu.pm", "/vendor/etc/media_profiles_V1_0.xml"],
+      "open": ["The camera HAL loads modules by constructed names. The static closure cannot prove completeness; a /proc/<pid>/maps capture of camerahalserver during capture on hardware is the completeness gate."]
+    },
+    {
+      "id": "power_thermal",
+      "purpose": "Fuel gauge daemon (battery capacity), thermal policy loader and the 6 factory .tp policies, userspace cooler daemons, and MTK power HAL.",
+      "factory_live": ["fuelgauged", "thermal", "thermalloadalgod", "vendor.mediatek.hardware.mtkpower@1.0-service"],
+      "roots": [
+        "/vendor/bin/fuelgauged", "/vendor/bin/fuelgauged_nvram", "/vendor/bin/thermal_manager", "/vendor/bin/thermal", "/vendor/bin/thermalloadalgod",
+        "/vendor/bin/hw/vendor.mediatek.hardware.mtkpower@1.0-service",
+        "/vendor/lib64/hw/vendor.mediatek.hardware.mtkpower@1.0-impl.so", "/vendor/lib/hw/vendor.mediatek.hardware.mtkpower@1.0-impl.so",
+        "/vendor/lib64/hw/android.hardware.power@1.3-impl-mediatek.so", "/vendor/lib/hw/android.hardware.power@1.3-impl-mediatek.so",
+        "/vendor/lib64/hw/vendor.mediatek.hardware.power@2.1-impl.so", "/vendor/lib/hw/vendor.mediatek.hardware.power@2.1-impl.so"
+      ],
+      "data_globs": ["/vendor/etc/.tp/*"],
+      "data": ["/vendor/etc/powercontable.xml", "/vendor/etc/powerscntbl.xml", "/vendor/etc/power_whitelist_cfg.xml", "/vendor/etc/fstb.cfg"]
+    },
+    {
+      "id": "display_pq_mms",
+      "purpose": "MTK picture-quality and multimedia (MDP) services used by the retained display and camera paths.",
+      "factory_live": ["vendor.mediatek.hardware.pq@2.2-service", "vendor.mediatek.hardware.mms@1.3-service"],
+      "roots": [
+        "/vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service", "/vendor/bin/hw/vendor.mediatek.hardware.mms@1.3-service",
+        "/vendor/lib64/hw/vendor.mediatek.hardware.pq@2.3-impl.so", "/vendor/lib/hw/vendor.mediatek.hardware.pq@2.3-impl.so",
+        "/vendor/lib64/hw/vendor.mediatek.hardware.mms@1.3-impl.so", "/vendor/lib/hw/vendor.mediatek.hardware.mms@1.3-impl.so"
+      ],
+      "data": [],
+      "open": ["Retained only while the display and camera paths are brought up. Necessity is not established; each is removed if the retained HWC and camera HAL work without it on hardware."]
+    }
+  ]
+}
