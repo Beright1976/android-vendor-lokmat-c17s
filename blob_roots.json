@@ -49,7 +49,8 @@
       "factory_live": ["android.hardware.bluetooth@1.0-service-mediatek"],
       "roots": [
         "/vendor/bin/hw/android.hardware.bluetooth@1.0-service-mediatek",
-        "/vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-mediatek.so", "/vendor/lib/hw/android.hardware.bluetooth@1.0-impl-mediatek.so"
+        "/vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-mediatek.so", "/vendor/lib/hw/android.hardware.bluetooth@1.0-impl-mediatek.so",
+        "/vendor/lib64/libbt-vendor.so", "/vendor/lib/libbt-vendor.so"
       ],
       "data": ["/vendor/firmware/BT_FW.cfg", "/vendor/firmware/soc1_0_ram_bt_1_1_hdr.bin"]
     },
@@ -76,6 +77,8 @@
       "roots": [
         "/vendor/bin/hw/android.hardware.gnss@2.0-service-mediatek",
         "/vendor/lib64/hw/android.hardware.gnss@2.0-impl-mediatek.so",
+        "/vendor/lib64/hw/gps.default.so",
+        "/vendor/lib/hw/gps.default.so",
         "/vendor/bin/mnld", "/vendor/bin/mtk_agpsd", "/vendor/bin/lbs_hidl_service"
       ],
       "data": ["/vendor/firmware/MNL.bin", "/vendor/etc/agps_profiles_conf2.xml", "/vendor/etc/slp_conf"],
@@ -110,7 +113,7 @@
         "/vendor/lib64/gc030a_mipi_raw_tuning.so", "/vendor/lib/gc030a_mipi_raw_tuning.so",
         "/vendor/lib64/bf2553L_mipi_raw_tuning.so", "/vendor/lib/bf2553L_mipi_raw_tuning.so"
       ],
-      "data": ["/vendor/bin/lib3a.ccu.dm", "/vendor/bin/lib3a.ccu.pm", "/vendor/etc/media_profiles_V1_0.xml"],
+      "data": ["/vendor/bin/lib3a.ccu.dm", "/vendor/bin/lib3a.ccu.pm"],
       "open": ["The camera HAL loads modules by constructed names. The static closure cannot prove completeness; a /proc/<pid>/maps capture of camerahalserver during capture on hardware is the completeness gate."]
     },
     {

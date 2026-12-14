@@ -245,7 +245,19 @@ bin/hw/android.hardware.bluetooth@1.0-service-mediatek|b2282f717a77a07ce772753a6
 firmware/BT_FW.cfg|e018d7b8153af454d7e5c51626d584582904ffc5ba2bd8edb5d2a1ed27124b67  # factory data
 firmware/soc1_0_ram_bt_1_1_hdr.bin|36fcbd3e272fbd496c330f31f90ba31c07ee5a9d48888fefa2d27c352966ed19  # factory data
 lib/hw/android.hardware.bluetooth@1.0-impl-mediatek.so|156495376fbb0b26edb922a712fcda742d979ede0d106bddf4ae966b2f7b3b9a  # root
+lib/libbluetooth_mtk.so|0924632a750a723c9881bd5656bebdccd2d1e371502a97c2ae268ec2c53323d2  # DT_NEEDED of libbt-vendor.so
+lib/libbt-vendor.so|1ca5e4a6fc07c26ff04753f8064a67904f6d5291ad12b823f8d13331507733ce  # root
+lib/libcustom_nvram.so|834591236619576d77596e3e22d708238260adef508d19ff0451007651fd0387  # DT_NEEDED of libnvram.so
+lib/libnvram.so|3c023bd7a4ecc18007d499ef718ac9b54728d1975c32c6ff821bb8a9ed5b6163  # DT_NEEDED of libbluetooth_mtk.so
+lib/libnvram_platform.so|2578c6b52e2e2309c5374348ef6bffe43439207c342cd4824f71a2d4076d9b60  # DT_NEEDED of libnvram.so
+lib/libnvram_sec.so|da9fab54bb6b7590e12095c84be8116d546e26514da88e5e5ef0e6b1ae84569d  # DT_NEEDED of libnvram.so
 lib64/hw/android.hardware.bluetooth@1.0-impl-mediatek.so|1bbebcdae592d758c0b2b6649ea4f653142cf032e821a85929a9bcd6d736ab6e  # root
+lib64/libbluetooth_mtk.so|775b5adf00f88822b143e4594b475f703ee5f326a5008caea196a1aa07e42342  # DT_NEEDED of libbt-vendor.so
+lib64/libbt-vendor.so|964f8f948ef787895aab76bd058e38431dc4323b73961794e0cf96ddfdb86e18  # root
+lib64/libcustom_nvram.so|a89d256ed641a4096090be07447180871889adb6301b140741fc29a61fd0dd5e  # DT_NEEDED of libnvram.so
+lib64/libnvram.so|05b85fd3b3d18e8efd243e061796dc802770e957348ca66146eac70845a7bb2b  # DT_NEEDED of libbluetooth_mtk.so
+lib64/libnvram_platform.so|68086d4fa39db6ff14829fbe12fdd5aade667938726ad31766c95a41e7ef9c99  # DT_NEEDED of libnvram.so
+lib64/libnvram_sec.so|0dff906db01d7e969c1b3c931beb6074a225611d8faeb390bcf3cd4baf30834f  # DT_NEEDED of libnvram.so
 
 # ---- wifi: WMT launcher/loader over the source-built wmt_drv.ko, wmt_chrdev_wifi.ko and wlan_drv_gen4m.ko, Wi-Fi firmware, and the factory supplicant configuration read by AOSP wpa_supplicant. The Wi-Fi HAL, wpa_supplicant (with the gen4m driver-command library) and hostapd are built from source in the device tree (wifi/).
 bin/wmt_launcher|70b5224af4276eef4a27a405919e5a147b24739569b3a24f5ee1cb8d3cd9a2a7  # root
@@ -290,6 +302,7 @@ etc/security/cacerts_supl/lab/ed7b215e.0|e9dbce38d4aa8da1c5a8172d2b93c745cf0c2f8
 etc/security/cacerts_supl/lab/ef4b31e6.0|c33bb95ba29267cf6d869d80b5ffe34f40a99566d0b526a3be779ac1d1856330  # factory data
 etc/slp_conf|8bb4ffe79c01bd08a25536bedb1cb352af16ffbad696ceeeb2278199a60171d2  # factory data
 firmware/MNL.bin|38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca  # factory data
+lib/hw/gps.default.so|563856bc761e4686568b13bdac7d76cd0e96ee13545321296912a44412926986  # root
 lib/libDR.so|86644eb8c681efc6a630d76085a1ffe6ff4aa332da9be5e11f11cd4c854ac27a  # DT_NEEDED of mnld
 lib/libcustom_nvram.so|834591236619576d77596e3e22d708238260adef508d19ff0451007651fd0387  # DT_NEEDED of libnvram.so
 lib/libgeofence.so|6aaa73a61093478772f15ed65dc23a9bca93ed30f9b48ed3cbc9c1830440521f  # DT_NEEDED of mnld
@@ -299,6 +312,7 @@ lib/libnvram.so|3c023bd7a4ecc18007d499ef718ac9b54728d1975c32c6ff821bb8a9ed5b6163
 lib/libnvram_platform.so|2578c6b52e2e2309c5374348ef6bffe43439207c342cd4824f71a2d4076d9b60  # DT_NEEDED of libnvram.so
 lib/libnvram_sec.so|da9fab54bb6b7590e12095c84be8116d546e26514da88e5e5ef0e6b1ae84569d  # DT_NEEDED of libnvram.so
 lib64/hw/android.hardware.gnss@2.0-impl-mediatek.so|890a1d8aa5d1e2d8a4f1d7e9df23c5dce2ff1e6a0586ce2600cfc7ac5a2234fb  # root
+lib64/hw/gps.default.so|6e5aef500088efac7abee8a9ff09b4e537b2945b815c59b2b3b76d32a0eb9005  # root
 lib64/lbs_hidl_service-impl.so|e4b5237552c74bd9cda7451bf298af9e852523770e10bc4625be3c94e6e641d3  # DT_NEEDED of lbs_hidl_service
 lib64/vendor.mediatek.hardware.lbs@1.0.so|ccc69c37eca8737559d6e139177a0a938f3bab54b5e2992eb2307eb3e66d31c4  # DT_NEEDED of lbs_hidl_service
 
@@ -427,7 +441,6 @@ lib64/vendor.mediatek.hardware.videotelephony@1.0.so|18f9caf4902523b7844affcaf27
 bin/hw/camerahalserver|cce134823576b072c62984fb42c2e216e60f1bb0ae00408625285f5c1808a3a9  # root
 bin/lib3a.ccu.dm|c940701ab6f3f56c940e3714ad27fd83f519d3328457a899e8f0d7d90813b095  # factory data
 bin/lib3a.ccu.pm|f299406cf6984e9c7ecd977c658026617127434df1103e025662f52126a47c73  # factory data
-etc/media_profiles_V1_0.xml|93bfedc7090df707319559c41b1f861080cd0d42868e14b81ba2b371f95a68ce  # factory data
 lib/bf2553L_mipi_raw_tuning.so|a3e30fdd4b0cde5e2e80215949267d8753ca9b3fdb5e4bbd41ecc0f015f5b2b7  # root
 lib/gc030a_mipi_raw_tuning.so|946cbe5d1f56b08b59e40eeff12ea44b3d3cf94526856eae4d92a06de01e823b  # root
 lib/gc2385_mipi_raw_tuning.so|7c0f5043e65933673fef681db68d064c898be2a9dae25ebbcbc7d2c197e8545d  # root

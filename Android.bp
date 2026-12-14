@@ -236,6 +236,26 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "gps.default",
+    owner: "lokmat",
+    vendor: true,
+    strip: { none: true },
+    check_elf_files: true,
+    relative_install_path: "hw",
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/lib64/hw/gps.default.so"],
+            shared_libs: ["libc++", "libcutils", "libhardware", "liblog"],
+        },
+        android_arm: {
+            srcs: ["proprietary/lib/hw/gps.default.so"],
+            shared_libs: ["libc++", "libcutils", "libhardware", "liblog"],
+        },
+    },
+    compile_multilib: "both",
+}
+
+cc_prebuilt_library_shared {
     name: "gralloc.mt6765",
     owner: "lokmat",
     vendor: true,
@@ -1070,6 +1090,25 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libbluetooth_mtk",
+    owner: "lokmat",
+    vendor: true,
+    strip: { none: true },
+    check_elf_files: true,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/lib64/libbluetooth_mtk.so"],
+            shared_libs: ["libc++", "libcutils", "liblog", "libnvram"],
+        },
+        android_arm: {
+            srcs: ["proprietary/lib/libbluetooth_mtk.so"],
+            shared_libs: ["libc++", "libcutils", "liblog", "libnvram"],
+        },
+    },
+    compile_multilib: "both",
+}
+
+cc_prebuilt_library_shared {
     name: "libbluetooth_mtk_pure",
     owner: "lokmat",
     vendor: true,
@@ -1083,6 +1122,25 @@ cc_prebuilt_library_shared {
         android_arm: {
             srcs: ["proprietary/lib/libbluetooth_mtk_pure.so"],
             shared_libs: ["libc++", "libcutils", "liblog", "libnvram"],
+        },
+    },
+    compile_multilib: "both",
+}
+
+cc_prebuilt_library_shared {
+    name: "libbt-vendor",
+    owner: "lokmat",
+    vendor: true,
+    strip: { none: true },
+    check_elf_files: true,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/lib64/libbt-vendor.so"],
+            shared_libs: ["libbluetooth_mtk", "libc++", "liblog"],
+        },
+        android_arm: {
+            srcs: ["proprietary/lib/libbt-vendor.so"],
+            shared_libs: ["libbluetooth_mtk", "libc++", "liblog"],
         },
     },
     compile_multilib: "both",

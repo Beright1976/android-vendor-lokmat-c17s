@@ -14,6 +14,7 @@ PRODUCT_PACKAGES += \
     gc030a_mipi_raw_tuning \
     gc2385_mipi_raw_IdxMgr \
     gc2385_mipi_raw_tuning \
+    gps.default \
     gralloc.mt6765 \
     hwcomposer.mt6765 \
     lbs_hidl_service-impl \
@@ -63,7 +64,9 @@ PRODUCT_PACKAGES += \
     libbessound_hd_mtk_vendor \
     libblisrc32_vendor \
     libbluetooth_audio_session_mediatek \
+    libbluetooth_mtk \
     libbluetooth_mtk_pure \
+    libbt-vendor \
     libbwc \
     libcam.feature_utils \
     libcam.hal3a.cctsvr \
@@ -467,7 +470,6 @@ PRODUCT_COPY_FILES += \
     vendor/lokmat/c17s/proprietary/etc/ipsec/ipsec.d/cacerts/gold.cer:$(TARGET_COPY_OUT_VENDOR)/etc/ipsec/ipsec.d/cacerts/gold.cer \
     vendor/lokmat/c17s/proprietary/etc/ipsec/ipsec.d/cacerts/thawte.der:$(TARGET_COPY_OUT_VENDOR)/etc/ipsec/ipsec.d/cacerts/thawte.der \
     vendor/lokmat/c17s/proprietary/etc/ipsec/strongswan.conf:$(TARGET_COPY_OUT_VENDOR)/etc/ipsec/strongswan.conf \
-    vendor/lokmat/c17s/proprietary/etc/media_profiles_V1_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_V1_0.xml \
     vendor/lokmat/c17s/proprietary/etc/power_whitelist_cfg.xml:$(TARGET_COPY_OUT_VENDOR)/etc/power_whitelist_cfg.xml \
     vendor/lokmat/c17s/proprietary/etc/powercontable.xml:$(TARGET_COPY_OUT_VENDOR)/etc/powercontable.xml \
     vendor/lokmat/c17s/proprietary/etc/powerscntbl.xml:$(TARGET_COPY_OUT_VENDOR)/etc/powerscntbl.xml \
